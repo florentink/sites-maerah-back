@@ -11,8 +11,8 @@ import org.springframework.stereotype.Component;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2026-08-05T08:17:11+0000",
-    comments = "version: 1.6.3, compiler: Eclipse JDT (IDE) 3.46.100.v20260624-0231, environment: Java 21.0.11 (Eclipse Adoptium)"
+    date = "2026-08-09T12:41:31+0000",
+    comments = "version: 1.6.3, compiler: javac, environment: Java 17.0.12 (Oracle Corporation)"
 )
 @Component
 public class MediaMapperImpl implements MediaMapper {
@@ -29,25 +29,25 @@ public class MediaMapperImpl implements MediaMapper {
         mediaDTO.albumTitle( mediaAlbumName( media ) );
         mediaDTO.createdById( mediaCreatedById( media ) );
         mediaDTO.createdByUsername( mediaCreatedByUsername( media ) );
-        mediaDTO.category( media.getCategory() );
-        mediaDTO.createdAt( media.getCreatedAt() );
-        mediaDTO.description( media.getDescription() );
-        mediaDTO.displayOrder( media.getDisplayOrder() );
-        mediaDTO.downloadCount( media.getDownloadCount() );
-        mediaDTO.duration( media.getDuration() );
-        mediaDTO.fileSize( media.getFileSize() );
-        mediaDTO.fileUrl( media.getFileUrl() );
-        mediaDTO.height( media.getHeight() );
         mediaDTO.id( media.getId() );
-        mediaDTO.isPublic( media.getIsPublic() );
-        mediaDTO.mediaType( media.getMediaType() );
-        mediaDTO.mimeType( media.getMimeType() );
-        mediaDTO.tags( media.getTags() );
-        mediaDTO.thumbnailUrl( media.getThumbnailUrl() );
         mediaDTO.title( media.getTitle() );
-        mediaDTO.updatedAt( media.getUpdatedAt() );
+        mediaDTO.description( media.getDescription() );
+        mediaDTO.fileUrl( media.getFileUrl() );
+        mediaDTO.thumbnailUrl( media.getThumbnailUrl() );
+        mediaDTO.mediaType( media.getMediaType() );
+        mediaDTO.category( media.getCategory() );
+        mediaDTO.tags( media.getTags() );
+        mediaDTO.isPublic( media.getIsPublic() );
+        mediaDTO.displayOrder( media.getDisplayOrder() );
         mediaDTO.viewCount( media.getViewCount() );
+        mediaDTO.downloadCount( media.getDownloadCount() );
+        mediaDTO.fileSize( media.getFileSize() );
+        mediaDTO.mimeType( media.getMimeType() );
+        mediaDTO.duration( media.getDuration() );
         mediaDTO.width( media.getWidth() );
+        mediaDTO.height( media.getHeight() );
+        mediaDTO.createdAt( media.getCreatedAt() );
+        mediaDTO.updatedAt( media.getUpdatedAt() );
 
         return mediaDTO.build();
     }

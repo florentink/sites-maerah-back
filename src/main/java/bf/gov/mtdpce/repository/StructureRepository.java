@@ -9,10 +9,12 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public interface StructureRepository extends JpaRepository<Structure, Long> {
 
     boolean existsByAcronym(String acronym);
     Page<Structure> findByStructureType(StructureType structureType, Pageable pageable);
+    Optional<Structure> findByAcronymAndMinistereAcronyme(String acronym, String acronymeMinistere);
 }

@@ -9,10 +9,13 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public interface EServiceRepository extends JpaRepository<EService, Long> {
-    
+
+    Optional<EService> findByName(String name);
+
     Page<EService> findByIsActiveTrueOrderByDisplayOrderAsc(Pageable pageable);
     
     List<EService> findByCategoryAndIsActiveTrueOrderByDisplayOrderAsc(String category);

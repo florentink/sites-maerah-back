@@ -37,6 +37,8 @@ public interface ArticleRepository extends JpaRepository<Article, Long> {
 
     Page<Article> findByAuthorId(Long authorId, Pageable pageable);
 
+    Optional<Article> findByTitle(String title);
+
     @EntityGraph(attributePaths = {"images", "author"})
     Optional<Article> findWithImagesById(Long id);
 

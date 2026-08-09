@@ -11,10 +11,15 @@ import org.springframework.stereotype.Repository;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public interface JobOfferRepository extends JpaRepository<JobOffer, Long> {
-    
+
+    Optional<JobOffer> findByTitle(String title);
+
+    Optional<JobOffer> findByReferenceNumber(String referenceNumber);
+
     Page<JobOffer> findByIsPublishedTrueAndStatusOrderByCreatedAtDesc(JobOfferStatus status, Pageable pageable);
     
     Page<JobOffer> findByIsPublishedTrueAndDeadlineAfterOrderByDeadlineAsc(LocalDate date, Pageable pageable);
