@@ -10,10 +10,13 @@ import org.springframework.stereotype.Repository;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public interface EventRepository extends JpaRepository<Event, Long> {
-    
+
+    Optional<Event> findByTitle(String title);
+
     Page<Event> findByIsPublicTrueOrderByStartDateDesc(Pageable pageable);
     
     Page<Event> findByStatusOrderByStartDateDesc(EventStatus status, Pageable pageable);
