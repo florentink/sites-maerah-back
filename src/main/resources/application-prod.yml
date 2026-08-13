@@ -8,8 +8,9 @@ spring:
   servlet:
     multipart:
       enabled: true
-      max-file-size: 5MB
-      max-request-size: 5MB
+      # Releve a 20MB pour permettre l'upload de classeurs Excel d'import/export de donnees
+      max-file-size: 20MB
+      max-request-size: 20MB
   datasource:
     url: jdbc:postgresql://localhost:5432/mtdpce_db
     username: mtdpce_user

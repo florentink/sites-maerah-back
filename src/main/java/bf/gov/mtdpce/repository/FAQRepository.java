@@ -9,10 +9,13 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public interface FAQRepository extends JpaRepository<FAQ, Long> {
-    
+
+    Optional<FAQ> findByQuestion(String question);
+
     Page<FAQ> findByIsPublishedTrueOrderByDisplayOrderAsc(Pageable pageable);
     
     List<FAQ> findByCategoryAndIsPublishedTrueOrderByDisplayOrderAsc(String category);

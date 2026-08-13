@@ -19,4 +19,6 @@ public interface MinistreRepository extends JpaRepository<Ministre, Long> {
     Optional<Ministre> findByIsActifTrueAndType(TypeMinistre type);
 
     boolean existsByIsActifTrue();
+
+    Optional<Ministre> findByNomAndPrenomAndType(String nom, String prenom, TypeMinistre type);
 }

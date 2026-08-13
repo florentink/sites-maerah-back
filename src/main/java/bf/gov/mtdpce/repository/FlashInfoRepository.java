@@ -10,10 +10,13 @@ import org.springframework.stereotype.Repository;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public interface FlashInfoRepository extends JpaRepository<FlashInfo, Long> {
-    
+
+    Optional<FlashInfo> findByTitle(String title);
+
     @Query("SELECT f FROM FlashInfo f WHERE f.isActive = true AND " +
            "(f.startDate IS NULL OR f.startDate <= :now) AND " +
            "(f.endDate IS NULL OR f.endDate >= :now) " +
