@@ -28,7 +28,7 @@ spring:
         format_sql: true
 app:
   upload:
-    base-path: ${UPLOAD_BASE_PATH:${user.home}/mtdpce-uploads}
+    base-path: ${UPLOAD_BASE_PATH:C:/opt/mtdpce/uploads}
       
   jackson:
     date-format: yyyy-MM-dd HH:mm:ss
